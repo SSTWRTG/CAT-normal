@@ -1,30 +1,32 @@
-# CAT (normal) · 普通版灵魂小猫
+# 灵魂小猫 · 普通版
+**CAT-normal** · 可编辑的像素动画源项目
 
-这就是带像素余烬的普通版。小猫会呼吸、眨眼，黑色粒子从身上脱离后逐格消失。它是独立动画，不是轻呼吸的工作宠物版。
+一只安静坐着的小黑猫。它会呼吸、眨眼，尾尖偶尔摆一下；黑色余烬从身体边缘脱离，再逐格消失。适合导出成表情、贴图或游戏素材。
 
-| 想做什么 | 找哪份文件 |
-| --- | --- |
-| 改颜色、外形或眼睛 | `Base_Front_Pose.png`：可编辑的透明底稿 |
-| 改呼吸、眨眼、尾巴或余烬 | `render_spirit_cat.py`：动画脚本 |
-| 把动画重新导出 | `requirements.txt`：脚本用到的三个 Python 软件包 |
+<p><img src="assets/Base_Front_Pose.png" width="220" alt="灵魂小猫正面透明底稿"></p>
 
-## 想导出时
+**9.6 秒循环 · 25 帧/秒 · 376 × 424 · 透明 PNG 序列**
 
-克隆仓库或下载整个仓库后，文件已经按下面放好；如果你单独下载，请保持这个结构：
+## 快速开始
 
-```text
-CAT-normal/
-├── render_spirit_cat.py
-├── requirements.txt
-└── assets/
-    └── Base_Front_Pose.png
-```
-
-装好 Python 3 后，在这个目录运行：
+在 Python 3 环境里，下载仓库后进入项目根目录：
 
 ```bash
 python -m pip install -r requirements.txt
 python render_spirit_cat.py --output new_frames
 ```
 
-会得到 240 张 376 × 424 的透明 PNG。导入剪辑软件时选 25 帧/秒，整段正好 9.6 秒，可循环播放。需要蓝灰背景就在第二条命令后加 `--background slate`。修改前请先复制一份底稿；放大像素图时用最近邻缩放，别用平滑。项目中不放导出的帧和历史版本。
+`new_frames/` 会生成 240 张透明帧。剪辑软件中按 25 帧/秒导入即可循环。想要蓝灰底，导出时加 `--background slate`。输出目录已被 Git 忽略，不会混进源码。
+
+## 从哪里改
+
+| 想改什么 | 从这里开始 |
+| --- | --- |
+| 外形和配色 | [透明底稿](assets/Base_Front_Pose.png)，保持尺寸和画布位置 |
+| 呼吸和身体节奏 | [动画脚本](render_spirit_cat.py) 里的 `deform()`，调整分段姿势和停留点 |
+| 眨眼、尾尖和余烬 | 同一脚本的 `blinker()`、`tail()`、`frame()` |
+| 安装依赖 | [requirements.txt](requirements.txt)，包含 Pillow、NumPy 和 SciPy |
+
+放大时用最近邻缩放。先把修改版导出到新目录，再对比透明边缘、着地位置和循环接缝。定稿源文件曾重新导出核对，240 帧均与原版逐像素一致。
+
+要找轻呼吸的工作宠物动作表？去 [CAT-work-pet](https://github.com/SSTWRTG/CAT-work-pet)。
