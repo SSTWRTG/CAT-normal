@@ -30,3 +30,8 @@ python render_wisp.py --output new_frames
 放大时用最近邻缩放。先把修改版导出到新目录，再对比透明边缘、着地位置和循环接缝。定稿源文件曾重新导出核对，240 帧均与原版逐像素一致。
 
 要找轻呼吸的工作宠物动作表？去 [CAT-work-pet](https://github.com/SSTWRTG/CAT-work-pet)。
+
+## 许可
+
+- 本仓库的自有代码、配置与说明采用 [MIT](LICENSE)。第三方软件与依赖仍适用各自的许可证。
+- Wisp 原创普通版动画底稿和衍生的原创 Wisp 动画采用 [CC BY 4.0](LICENSE-ASSETS.md)。使用或再发布时，请保留署名和来源，并注明你的改动。
