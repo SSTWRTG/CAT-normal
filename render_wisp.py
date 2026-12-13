@@ -7,7 +7,7 @@ import numpy as np
 from scipy.ndimage import map_coordinates, gaussian_filter, label, distance_transform_edt
 
 ROOT=Path(__file__).resolve().parent
-src=ROOT/'assets'/'Base_Front_Pose.png'
+src=ROOT/'assets'/'Wisp_Base_Front_Pose.png'
 cat=np.asarray(Image.open(src).convert('RGBA'),dtype=np.float32)/255
 H,W=cat.shape[:2]
 Y,X=np.mgrid[:H,:W].astype('float32')
@@ -326,7 +326,7 @@ def frame(t, transparent=True):
 
 def main():
     import argparse
-    p=argparse.ArgumentParser(description="Export the original Spirit Cat pixel animation as registered 25fps PNG frames with optional transparency.")
+    p=argparse.ArgumentParser(description="Export the original Wisp pixel animation as registered 25fps PNG frames with optional transparency.")
     p.add_argument("--output",type=Path,default=Path("output_idle"))
     p.add_argument("--background",choices=("transparent","slate"),default="transparent")
     args=p.parse_args()
@@ -335,7 +335,7 @@ def main():
     assert frame(0,is_transparent)[0].tobytes()==frame(T,is_transparent)[0].tobytes()
     for i in range(N):
         picture,*_=frame(i/FPS,is_transparent)
-        picture.crop((24,12,400,436)).save(args.output/f"Spirit_Cat_{i:04d}.png",optimize=True)
+        picture.crop((24,12,400,436)).save(args.output/f"Wisp_{i:04d}.png",optimize=True)
     print(f"{N} PNGs | {FPS} fps | {T} s")
 
 if __name__=="__main__":

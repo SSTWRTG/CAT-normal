@@ -1,9 +1,9 @@
-# 灵魂小猫 · 普通版
+# Wisp · 普通版
 **CAT-normal** · 可编辑的像素动画源项目
 
-一只安静坐着的小黑猫。它会呼吸、眨眼，尾尖偶尔摆一下；黑色余烬从身体边缘脱离，再逐格消失。适合导出成表情、贴图或游戏素材。
+Wisp 是一只安静坐着的小黑猫。它的名字来自 WRTG 的一句暗号：When Roads Turn Grey。它会呼吸、眨眼，尾尖偶尔摆一下；黑色余烬从身体边缘脱离，再逐格消失。适合导出成表情、贴图或游戏素材。
 
-<p><img src="assets/Base_Front_Pose.png" width="220" alt="灵魂小猫正面透明底稿"></p>
+<p><img src="assets/Wisp_Base_Front_Pose.png" width="220" alt="Wisp 正面透明底稿"></p>
 
 **9.6 秒循环 · 25 帧/秒 · 376 × 424 · 透明 PNG 序列**
 
@@ -13,7 +13,7 @@
 
 ```bash
 python -m pip install -r requirements.txt
-python render_spirit_cat.py --output new_frames
+python render_wisp.py --output new_frames
 ```
 
 `new_frames/` 会生成 240 张透明帧。剪辑软件中按 25 帧/秒导入即可循环。想要蓝灰底，导出时加 `--background slate`。输出目录已被 Git 忽略，不会混进源码。
@@ -22,8 +22,8 @@ python render_spirit_cat.py --output new_frames
 
 | 想改什么 | 从这里开始 |
 | --- | --- |
-| 外形和配色 | [透明底稿](assets/Base_Front_Pose.png)，保持尺寸和画布位置 |
-| 呼吸和身体节奏 | [动画脚本](render_spirit_cat.py) 里的 `deform()`，调整分段姿势和停留点 |
+| 外形和配色 | [透明底稿](assets/Wisp_Base_Front_Pose.png)，保持尺寸和画布位置 |
+| 呼吸和身体节奏 | [动画脚本](render_wisp.py) 里的 `deform()`，调整分段姿势和停留点 |
 | 眨眼、尾尖和余烬 | 同一脚本的 `blinker()`、`tail()`、`frame()` |
 | 安装依赖 | [requirements.txt](requirements.txt)，包含 Pillow、NumPy 和 SciPy |
 
